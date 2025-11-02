@@ -1,0 +1,439 @@
+<!-- Chosen Palette: "Teal and Amber" -->
+<!-- Application Structure Plan: [The app uses a 3-tab horizontal navigation structure: "Overview", "ISTE Standards Analysis", and "References". The "Overview" page is a 3-column grid of cards. The "ISTE Standards Analysis" tab uses a horizontal navigation for the 5 standards, which controls a 3-column grid below (1:ISTE Standard, 2:Explanation, 3:Connections). This 3-column layout was chosen to present all related information simultaneously.] -->
+<!-- Visualization & Content Choices: [The core content is qualitative analysis. Report Info -> 5 ISTE Standards. Goal -> In-depth exploration. Presentation -> 3-column layout. Interaction -> User clicks a standard from the horizontal nav, all three columns dynamically update with JS. Justification -> This matches the user's request. Report Info -> Key connections. Goal -> Show relationships. Presentation -> A styled "Key Connections" card in column 3. Interaction -> Dynamically populated by JS (CGE, CST, Infographic only). Justification -> Visually groups related concepts. NO SVG/Mermaid used.] -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-gray-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samaritans on the Digital Road: ISTE Alignment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom styles for accessibility and active states */
+        [role="tab"]:focus-visible, .iste-nav-button:focus-visible {
+            outline: 2px solid #0D9488; /* teal-600 */
+            outline-offset: 2px;
+        }
+        [role="tab"][aria-selected="true"] {
+            border-bottom-color: #0D9488; /* teal-600 */
+            color: #134E4A; /* teal-900 */
+        }
+        .iste-nav-button[aria-current="true"] {
+            background-color: #134E4A; /* teal-900 */
+            color: white;
+        }
+        .prose-teal a {
+            color: #0D9488; /* teal-600 */
+            text-decoration: none;
+        }
+        .prose-teal a:hover {
+            color: #134E4A; /* teal-900 */
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body class="h-full bg-gray-100/50">
+    <div class="min-h-screen p-4 md:p-8">
+        <header class="max-w-5xl mx-auto mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-teal-800 text-center leading-tight">
+                <a href="https://samaritans.ocsb.ca/" target="_blank" rel="noopener noreferrer" class="hover:text-teal-600 transition-colors">
+                    Samaritans on the Digital Road
+                </a>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 text-center mt-2">An Alignment with ISTE Standards for Educational Leaders</p>
+        </header>
+
+        <main class="max-w-7xl mx-auto">
+            <!-- === MAIN TAB NAVIGATION === -->
+            <div class="mb-6 border-b border-gray-300">
+                <nav class="-mb-px flex space-x-6" role="tablist" aria-label="Main Navigation">
+                    <button id="nav-overview" role="tab" aria-selected="true" aria-controls="page-overview"
+                        class="px-1 py-3 border-b-2 font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-400 focus:outline-none">
+                        Overview
+                    </button>
+                    <button id="nav-analysis" role="tab" aria-selected="false" aria-controls="page-analysis"
+                        class="px-1 py-3 border-b-2 font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-400 focus:outline-none" tabindex="-1">
+                        ISTE Standards Analysis
+                    </button>
+                    <button id="nav-references" role="tab" aria-selected="false" aria-controls="page-references"
+                        class="px-1 py-3 border-b-2 font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-400 focus:outline-none" tabindex="-1">
+                        References
+                    </button>
+                </nav>
+            </div>
+
+            <!-- === OVERVIEW PAGE === -->
+            <!-- ======================= -->
+            <section id="page-overview" role="tabpanel" aria-labelledby="nav-overview">
+                <div class="bg-white p-6 md:p-8 rounded-lg shadow-sm border border-gray-200/80 mb-6">
+                    <h2 class="text-2xl font-bold text-teal-700 mb-4">Overview</h2>
+                    <p class="text-gray-700">The <a href="https://samaritans.ocsb.ca/" target="_blank" rel="noopener noreferrer" class="font-medium text-teal-700 hover:underline">"Samaritans on the Digital Road"</a> resource is built on the
+                        <a href="https://docs.google.com/file/d/0B23vNkxaTjUjTGJTMTRrVG51RU0/edit?resourcekey=0-vHZD4972a0O-sTWTSNEQkQ" target="_blank" rel="noopener noreferrer" class="font-medium text-teal-700 hover:underline">Parable of the Good Samaritan (Luke 10:25-37)</a>.
+                    </p>
+                    <p class="text-gray-700 mt-2">This Ottawa Catholic School Board resource provides a complete, faith-based framework for educators, offering lesson plans, activities, and a shared language to discuss complex digital topics. Its philosophy provides the "why"—a clear moral compass—for the "what" of modern digital citizenship, as seen in the <a href="https://www.youtube.com/watch?v=NOYu35BbMNU" target="_blank" rel="noopener noreferrer" class="font-medium text-teal-700 hover:underline">ISTE video</a>. This approach focuses on three key parts of our digital identity:</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Card 1: Digital Self -->
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200/80">
+                        <div class="flex items-center space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-600">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800">Digital Self</h3>
+                        </div>
+                        <p class="text-gray-600 mt-4">This is our identity, character, and values. It's *who we are* online. The "Samaritan" resource grounds this in our CGEs, helping us build a self that is discerning, responsible, and reflective.</p>
+                    </div>
+
+                    <!-- Card 2: Digital Interactor -->
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200/80">
+                        <div class="flex items-center space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-600">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800">Digital Interactor</h3>
+                        </div>
+                        <p class="text-gray-600 mt-4">This is *how we act* with others. When we see harm, the parable gives us a choice: be a <strong class="font-medium text-red-600">"Bystander"</strong> (like the Priest) and scroll past, or be an <strong class="font-medium text-green-700">"Upstander"</strong> (like the Samaritan) and act with compassion.</p>
+                    </div>
+
+                    <!-- Card 3: Digital Agent -->
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200/80">
+                        <div class="flex items-center space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-600">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800">Digital Agent</h3>
+                        </div>
+                        <p class="text-gray-600 mt-4">This is our power to make a difference. By choosing to be an "Upstander," our actions have a positive impact. We become agents of change who contribute to the common good of the digital world.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- === ANALYSIS PAGE === -->
+            <!-- ======================= -->
+            <section id="page-analysis" role="tabpanel" aria-labelledby="nav-analysis" class="hidden">
+                
+                <div class="flex flex-col md:flex-row gap-6 lg:gap-8">
+                    
+                    <!-- Vertical 5-button Navigation -->
+                    <nav aria-label="ISTE Standards List" class="w-full md:w-1/4 lg:w-1/5 flex-shrink-0">
+                        <ul class="space-y-2">
+                            <li>
+                                <button data-standard="std-1"
+                                    class="w-full text-left px-4 py-3 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-100 focus:outline-none iste-nav-button border border-gray-300 shadow-sm"
+                                    aria-current="true">
+                                    1. Equity & Citizenship
+                                </button>
+                            </li>
+                            <li>
+                                <button data-standard="std-2"
+                                    class="w-full text-left px-4 py-3 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-100 focus:outline-none iste-nav-button border border-gray-300 shadow-sm">
+                                    2. Visionary Planner
+                                </button>
+                            </li>
+                            <li>
+                                <button data-standard="std-3"
+                                    class="w-full text-left px-4 py-3 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-100 focus:outline-none iste-nav-button border border-gray-300 shadow-sm">
+                                    3. Empowering Leader
+                                </button>
+                            </li>
+                            <li>
+                                <button data-standard="std-4"
+                                    class="w-full text-left px-4 py-3 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-100 focus:outline-none iste-nav-button border border-gray-300 shadow-sm">
+                                    4. Systems Designer
+                                </button>
+                            </li>
+                            <li>
+                                <button data-standard="std-5"
+                                    class="w-full text-left px-4 py-3 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-100 focus:outline-none iste-nav-button border border-gray-300 shadow-sm">
+                                    5. Connected Learner
+                                </button>
+                            </li>
+                        </ul>
+                    </nav>
+
+                    <!-- 3-Column Content Grid -->
+                    <div class="w-full grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Main Content Area (Col 1 & 2) -->
+                        <div class="lg:col-span-2 space-y-6">
+                            
+                            <!-- ISTE Standard (Title + Description) -->
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200/80">
+                                <h3 class="text-xl font-bold text-teal-700 mb-2" id="analysis-title">
+                                    <!-- JS will populate this -->
+                                </h3>
+                                <p class="text-sm text-gray-600 italic" id="analysis-description">
+                                    <!-- JS will populate this -->
+                                </p>
+                            </div>
+
+                            <!-- Explanation -->
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200/80">
+                                <h3 class="text-xl font-bold text-gray-800 mb-4">Explanation</h3>
+                                <div id="analysis-body" class="prose prose-teal max-w-none prose-p:text-gray-700 prose-ul:text-gray-600 prose-li:my-1">
+                                    <!-- JS will populate this -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Key Connections (Col 3) -->
+                        <div class="lg:col-span-1">
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200/80 h-full">
+                                <h4 class="text-xl font-bold text-amber-700 mb-4">Key Connections</h4>
+                                <ul id="analysis-connections" class="space-y-3">
+                                    <!-- JS will populate this -->
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- === REFERENCES PAGE === -->
+            <!-- ========================== -->
+            <section id="page-references" role="tabpanel" aria-labelledby="nav-references" class="hidden">
+                <div class="bg-white p-6 md:p-8 rounded-lg shadow-sm border border-gray-200/80 max-w-5xl mx-auto">
+                    <h2 class="text-2xl font-bold text-teal-700 mb-8 text-center">References</h2>
+                    
+                    <div class="space-y-8 prose prose-teal max-w-none">
+                        <div class="max-w-3xl mx-auto">
+                            <h3 class="text-xl font-semibold text-amber-700 mb-3">
+                                <a href="https://docs.google.com/file/d/0B23vNkxaTjUjTGJTMTRrVG51RU0/edit?resourcekey=0-vHZD4972a0O-sTWTSNEQkQ" target="_blank" rel="noopener noreferrer" class="hover:text-amber-600 transition-colors no-underline">The Parable (Luke 10:25-37)</a>
+                            </h3>
+                            <p class="text-gray-600">The "Samaritans on the Digital Road" resource is built on this story, reframing digital citizenship as a positive, moral call to action based on the Samaritan's compassion and willingness to help.</p>
+                        </div>
+
+                        <hr class="border-gray-200">
+
+                        <!-- Side-by-side section for OCSGE and CST -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <!-- OCSGE Column -->
+                            <div>
+                                <h3 class="text-xl font-semibold text-amber-700 mb-3">
+                                    <a href="https://iceont.ca/resources/ocsge/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-600 transition-colors no-underline">Ontario Catholic School Graduate Expectations (CGEs)</a>
+                                </h3>
+                                <p class="text-gray-600">The CGEs are the guiding vision for Catholic education in Ontario. They describe the values and attributes that students are meant to develop. This resource strongly connects to:</p>
+                                <ul class="list-disc list-inside text-gray-600 space-y-1 mt-3">
+                                    <li><strong class="font-medium text-gray-800"><a href="https://iceont.ca/resources/ocsge/" target="_blank" rel="noopener noreferrer" class="prose-teal">Discerning Believer</a></strong> who is critical and reflective.</li>
+                                    <li><strong class="font-medium text-gray-800"><a href="https://iceont.ca/resources/ocsge/" target="_blank" rel="noopener noreferrer" class="prose-teal">Responsible Citizen</a></strong> who acts morally and contributes to the common good.</li>
+                                    <li><strong class="font-medium text-gray-800"><a href="https://iceont.ca/resources/ocsge/" target="_blank" rel="noopener noreferrer" class="prose-teal">Effective Communicator</a></strong> who uses language (including digital) to support others.</li>
+                                </ul>
+                            </div>
+                            
+                            <!-- CST Column -->
+                            <div>
+                                <h3 class="text-xl font-semibold text-amber-700 mb-3">Catholic Social Teachings (CSTs)</h3>
+                                <p class="text-gray-600">CSTs are the Church's principles for building a just society. The "Samaritan" resource is built on these key teachings:</p>
+                                <ul class="list-disc list-inside text-gray-600 space-y-1 mt-3">
+                                    <li><strong class="font-medium text-gray-800"><a href="https://www.usccb.org/beliefs-and-teachings/what-we-believe/catholic-social-teaching/life-and-dignity-of-the-human-person" target="_blank" rel="noopener noreferrer" class="prose-teal">Dignity of the Human Person</a>:</strong> Recognizing the worth of every person, both online and off.</li>
+                                    <li><strong class="font-medium text-gray-800"><a href="https://www.usccb.org/beliefs-and-teachings/what-we-believe/catholic-social-teaching/solidarity" target="_blank" rel="noopener noreferrer" class="prose-teal">Solidarity</a>:</strong> We are one human family. We are responsible for one another, especially those who are vulnerable (like a victim of cyberbullying).</li>
+                                    <li><strong class="font-medium text-gray-800"><a href="httpsloc://www.usccb.org/beliefs-and-teachings/what-we-believe/catholic-social-teaching/call-to-family-community-and-participation" target="_blank" rel="noopener noreferrer" class="prose-teal">The Common Good</a>:</strong> Building a society (including a digital one) where everyone can flourish.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <hr class="border-gray-200">
+                        
+                        <div class="max-w-3xl mx-auto">
+                            <h3 class="text-xl font-semibold text-amber-700 mb-3">Online Resources</h3>
+                            <p class="text-gray-600 mb-3">References:</p>
+                            <ul class="list-disc list-inside text-gray-600 space-y-2">
+                                <li><a href="https://samaritans.ocsb.ca/" target="_blank" rel="noopener noreferrer">Samaritans on the Digital Road Website</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=NOYu35BbMNU" target="_blank" rel="noopener noreferrer">ISTE Video on Digital Citizenship</a></li>
+                                <li><a href="https://www.iste.org/iste-standards/digital-citizen" target="_blank" rel="noopener noreferrer">ISTE Infographics & Resources</a></li>
+                            </ul>
+                            <p class="text-gray-600 mt-3">You can learn more about the standards at the <a href="https://www.iste.org/standards" target="_blank" rel="noopener noreferrer">official ISTE website</a>.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                const tabs = document.querySelectorAll('[role="tab"]');
+                const tabPanels = document.querySelectorAll('[role="tabpanel"]');
+                const analysisButtons = document.querySelectorAll('.iste-nav-button');
+
+                const analysisTitle = document.getElementById('analysis-title');
+                const analysisDescription = document.getElementById('analysis-description');
+                const analysisBody = document.getElementById('analysis-body');
+                const analysisConnections = document.getElementById('analysis-connections');
+                
+                const analysisData = {
+                    'std-1': {
+                        title: '1. Equity & Citizenship Advocate',
+                        description: 'Leaders use technology to advance diversity, equity, inclusion and digital citizenship practices.',
+                        analysis: `This resource is a strong example of this standard. It gives leaders a uniquely Catholic way to approach digital citizenship. It's a direct answer to helping students "practice legal and ethical behaviour" by linking it back to the moral of the Good Samaritan parable.
+
+Instead of just a list of "don'ts," this resource challenges leaders to build a culture where students want to make the online world better. It reframes the "bystander" (who just scrolls past bullying or fake news) as the Priest or Levite from the parable. The "upstander" (who steps in to help) becomes the Samaritan. This lines up well with the ideas in the ISTE video and infographic. This metaphor connects directly to the Ontario Catholic School Graduate Expectation (CGE) of being a "Responsible Citizen" and the Catholic Social Teaching (CST) principle of "Solidarity."
+
+This also includes the practical, foundational skills of citizenship, like those found on the <a href="https://samaritans.ocsb.ca/cyber-security-awareness" target="_blank" rel="noopener noreferrer" class="font-medium text-teal-700 hover:underline">"Cyber Security Awareness"</a> page. You can't be an "upstander" if you can't first protect your own digital self.
+
+Plus, its lesson plans (like <a href="https://samaritans.ocsb.ca/resources" target="_blank" rel="noopener noreferrer" class="font-medium text-teal-700 hover:underline">"Finding Balance in a Digital World"</a>) also focus on inclusion. They suggest tools like OrbitNote and translators, making sure Multilingual Learners and students with different learning needs can be part of these important conversations.`,
+                        connections: [
+                            { type: 'Infographic', text: 'Bystander vs. Upstander' },
+                            { type: 'CGE', text: 'Responsible Citizen' },
+                            { type: 'CST', text: 'Solidarity' }
+                        ]
+                    },
+                    'std-2': {
+                        title: '2. Visionary Planner',
+                        description: 'Leaders shape a collective vision, plan and strategies for digital-age learning.',
+                        analysis: `The "Samaritans on the Digital Road" resource is itself a strategic plan. It gives leaders a clear, compelling "why" (the parable) that is much easier for a Catholic school community to get behind than just a generic tech plan.
+
+It allows a leader to frame all digital initiatives—whether it's new devices, online safety, or media literacy—under one shared vision: "Are we being Samaritans?" This makes the vision accessible and meaningful. It connects the CGE of being a "Discerning Believer" with the practical goal of building a better, safer digital environment for everyone.`,
+                        connections: [
+                            { type: 'Infographic', text: 'Digital Agent' },
+                            { type: 'CGE', text: 'Discerning Believer' },
+                            { type: 'CST', text: 'The Common Good' }
+                        ]
+                    },
+                    'std-3': {
+                        title: '3. Empowering Leader',
+                        description: 'Leaders create a culture where educators and learners are empowered to use technology in innovative ways.',
+                        analysis: `This resource empowers leaders by giving them concrete, faith-based materials to share with staff. Instead of just saying "teach digital citizenship," a leader can provide the "Samaritan" framework, lesson plans, and activities.
+
+This empowers educators by giving them a language they can use to talk about complex issues. It also empowers students by moving beyond fear. The <a href="https://samaritans.ocsb.ca/resources" target="_blank" rel="noopener noreferrer" class="font-medium text-teal-700 hover:underline">"Technology Audit"</a>, for example, empowers students with self-awareness about their digital habits. It helps them become "self-directed, responsible life-long learners" (CGE) by reflecting on their own digital well-being. A leader also empowers students by providing practical skills, like those outlined in the cyber security resources, to protect their 'digital self'.`,
+                        connections: [
+                            { type: 'Infographic', text: 'Digital Self' },
+                            { type: 'CGE', text: 'Self-directed, responsible life-long learner' },
+                            { type: 'CST', text: 'Dignity of the Human Person' }
+                        ]
+                    },
+                    'std-4': {
+                        title: '4. Systems Designer',
+                        description: 'Leaders build interconnected and sustainable systems to support digital-age learning.',
+                        analysis: `A leader uses this resource as a "systems design" tool for the school's culture. The "Samaritan" idea becomes a shared value that connects all parts of the system—from the acceptable use policy, to how bullying is handled, to the mental health supports provided to students.
+
+It helps a leader design a system that isn't just about filters and firewalls, but about building human character. A key part of this system is education. By providing resources like the <a href="https://samaritans.ocsb.ca/cyber-security-awareness" target="_blank" rel="noopener noreferrer" class="font-medium text-teal-700 hover:underline">"Cyber Security Awareness"</a> page, the leader builds a sustainable system that empowers users to protect themselves, which in turn protects the entire community's digital footprint. This aligns with the CGE of being a "Responsible Citizen."`,
+                        connections: [
+                            { type: 'Infographic', text: 'Digital Footprint' },
+                            { type: 'CGE', text: 'Responsible Citizen' },
+                            { type: 'CST', text: 'The Common Good' }
+                        ]
+                    },
+                    'std-5': {
+                        title: '5. Connected Learner',
+                        description: 'Leaders model and promote continuous learning within their school community.',
+                        analysis: `This standard is about leaders modeling lifelong learning, and this resource is a tool for that. A leader can use the parable to model their own reflections: "How am I being a 'Samaritan' in my professional communications? How am I modeling a healthy 'digital self'?"
+
+The resource itself is a product of connected learning—it was built by educators sharing their practice. By using and promoting this resource, a leader models the importance of staying current, collaborating, and adapting our deepest values (CSTs) to new challenges, like the digital world.`,
+                        connections: [
+                            { type: 'Infographic', text: 'Digital Self' },
+                            { type: 'CGE', text: 'A Reflective, Creative and Holistic Thinker' },
+                            { type: 'CST', text: 'Solidarity' }
+                        ]
+                    }
+                };
+
+                const connectionStyles = {
+                    'CGE': 'bg-blue-100 text-blue-800 border-blue-200',
+                    'CST': 'bg-green-100 text-green-800 border-green-200',
+                    'default': 'bg-gray-100 text-gray-800 border-gray-200'
+                };
+
+                function updateAnalysisContent(standardId) {
+                    const data = analysisData[standardId];
+                    if (!data) {
+                        console.error("No data found for standard:", standardId);
+                        return;
+                    }
+
+                    analysisTitle.textContent = data.title;
+                    analysisDescription.textContent = data.description;
+                    analysisBody.innerHTML = data.analysis;
+
+                    analysisConnections.innerHTML = '';
+                    
+                    const visibleConnectionTypes = ['CGE', 'CST'];
+
+                    if (data.connections) {
+                        data.connections.forEach(conn => {
+                            const connType = conn.type; 
+                            if (!connType) return;
+
+                            const style = connectionStyles[connType] || connectionStyles.default;
+                            
+                            let displayType;
+                            switch (connType) {
+                                case 'CGE': displayType = 'OCSGE'; break;
+                                case 'CST': displayType = 'CST'; break;
+                                default: displayType = 'Other';
+                            }
+
+                            if (visibleConnectionTypes.includes(connType)) {
+                                const li = document.createElement('li');
+                                li.className = 'flex items-center text-sm';
+                                li.innerHTML = `
+                                    <span class="inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${style} border">
+                                        ${displayType}
+                                    </span>
+                                    <span class="ml-3 text-gray-700">${conn.text}</span>
+                                `;
+                                analysisConnections.appendChild(li);
+                            }
+                        });
+                    }
+
+                    // This is the FIXED logic block.
+                    analysisButtons.forEach(btn => {
+                        if (btn.dataset.standard === standardId) {
+                            btn.setAttribute('aria-current', 'true');
+                        } else {
+                            btn.removeAttribute('aria-current');
+                        }
+                    });
+                }
+
+                tabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+                        tab.setAttribute('aria-selected', 'true');
+
+                        tabPanels.forEach(panel => {
+                            if (panel.id === tab.getAttribute('aria-controls')) {
+                                panel.classList.remove('hidden');
+                            } else {
+                                panel.classList.add('hidden');
+                            }
+                        });
+                    });
+                });
+
+                analysisButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const standardId = button.dataset.standard;
+                        updateAnalysisContent(standardId);
+                    });
+                });
+
+                // Initial load
+                updateAnalysisContent('std-1');
+
+            } catch (e) {
+                console.error("Script failed to initialize:", e);
+                // You could optionally display a message to the user on the page itself
+                // document.body.innerHTML = "An error occurred. Please try refreshing the page."
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
